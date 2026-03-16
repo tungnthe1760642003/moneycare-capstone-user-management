@@ -1,0 +1,88 @@
+server:
+  port: 9999
+  http2:
+    enabled: true
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/dbtest}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:capstone2025@mcs}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: SpringBootBoilerplateHikariPool
+  flyway:
+    enabled: false
+    locations: classpath:flyway
+    baseline-on-migrate: true
+
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    show-sql: true
+  jta:
+    enabled: false
+  jackson:
+    default-time-zone: Asia/Ho_Chi_Minh
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+    deserialization:
+      adjust-dates-to-context-time-zone: true
+security:
+  filter:
+    dispatcher-types: async,error,request
+springdoc:
+  show-actuator: true
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+    groups:
+      enabled: true
+    format:
+      yaml:
+        enabled: true
+
+management:
+  endpoint:
+    health:
+      show-details: ALWAYS
+      probes:
+        enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+logging:
+  level:
+    org.springframework: INFO
+    core.common.identity.authentication: INFO
+    org.springframework.security: DEBUG
+    org.springframework.web.filter: DEBUG
+    org.springframework.security.web.access.intercept: DEBUG
+    org.springframework.security.web.FilterChainProxy: DEBUG
+
+my:
+  upload-size: 15 #${config.maxUploadSize}
+  service-url: http://google.com #${config.serviceUrl}
+## FIXME : Customize JWT token and Swagger information for your application
+
+jwt:
+  secretKey: secret
+  issuer: vietduc
+  expirationMinute: 10
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 3000
+        readTimeout: 5000
+auth:
+  service:
+    url: http://localhost:8888 #authentication
+authorization:
+  service:
+    url: http://localhost:5555 #authorization
